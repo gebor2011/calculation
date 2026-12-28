@@ -43,14 +43,20 @@ small{color:#666;display:block;margin-top:14px}
 <label>Сколько из них довольны?</label>
 <div class="choices" id="happy">
 <button type="button" data-v="0.5">Примерно половина</button>
-<button type="button" data-v="0.8">Большинство</button>
+<button type="button" data-v="0.8" class="active">Большинство</button>
 <button type="button" data-v="0.95">Почти все</button>
 </div>
 <label>Рекомендуют ли они вас сейчас?</label>
 <div class="choices" id="rec">
 <button type="button" data-v="often">Да, часто</button>
-<button type="button" data-v="sometimes">Иногда</button>
+<button type="button" data-v="sometimes" class="active">Иногда</button>
 <button type="button" data-v="never">Почти никогда</button>
+</div>
+<label>Сколько довольных клиентов могли бы рекомендовать вас?</label>
+<div class="choices" id="share">
+<button type="button" data-v="0.05">Каждый двадцатый</button>
+<button type="button" data-v="0.1" class="active">Каждый десятый</button>
+<button type="button" data-v="0.2">Каждый пятый</button>
 </div>
 <label>Ваше имя</label>
 <input type="text" id="name" placeholder="Имя">
@@ -70,15 +76,16 @@ small{color:#666;display:block;margin-top:14px}
 </div>
 </div>
 <script>
-let happy=0.8, rec='sometimes';
+let happy=0.8, rec='sometimes', share=0.1;
 document.querySelectorAll('#happy button').forEach(b=>b.onclick=()=>{happy=parseFloat(b.dataset.v);document.querySelectorAll('#happy button').forEach(x=>x.classList.remove('active'));b.classList.add('active')});
 document.querySelectorAll('#rec button').forEach(b=>b.onclick=()=>{rec=b.dataset.v;document.querySelectorAll('#rec button').forEach(x=>x.classList.remove('active'));b.classList.add('active')});
+document.querySelectorAll('#share button').forEach(b=>b.onclick=()=>{share=parseFloat(b.dataset.v);document.querySelectorAll('#share button').forEach(x=>x.classList.remove('active'));b.classList.add('active')});
 document.getElementById('calc').onsubmit=e=>{
  e.preventDefault();
  const check=parseFloat(document.getElementById('check').value)||0;
  const clients=parseFloat(document.getElementById('clients').value)||0;
  const happyYear=clients*12*happy;
- const potential=Math.round(happyYear*0.1);
+ const potential=Math.round(happyYear*share);
  const already=rec==='often'?0.7:rec==='sometimes'?0.3:0.05;
  const lost=Math.round(potential*(1-already));
  const sum=lost*check;
