@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Сколько клиентов вы теряете, потому что довольные молчат?</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#fff;color:#1a1a1a;line-height:1.55}
+.wrap{max-width:640px;margin:0 auto;padding:32px 20px 48px}
+h1{font-size:32px;line-height:1.2;margin-bottom:20px}
+p{margin-bottom:16px;font-size:17px}
+.accent{color:#0a7a42;font-weight:700}
+form{margin-top:28px;border-top:1px solid #e5e5e5;padding-top:24px}
+label{display:block;font-weight:600;margin:18px 0 8px;font-size:16px}
+input[type=number],input[type=text]{width:100%;padding:14px;font-size:17px;border:1px solid #ccc;border-radius:10px}
+.choices{display:flex;gap:8px;flex-wrap:wrap}
+.choices button{flex:1;padding:12px 8px;font-size:15px;border:1px solid #ccc;background:#fff;border-radius:10px;cursor:pointer}
+.choices button.active{background:#0a7a42;color:#fff;border-color:#0a7a42}
+.submit{width:100%;margin-top:28px;padding:18px;font-size:18px;font-weight:700;background:#0a7a42;color:#fff;border:none;border-radius:12px;cursor:pointer}
+#result{display:none;margin-top:32px;text-align:center;border:2px solid #0a7a42;border-radius:16px;padding:28px 20px}
+#result .sum{font-size:40px;font-weight:800;color:#0a7a42;margin:12px 0}
+#result a{display:inline-block;margin-top:18px;padding:16px 24px;background:#0a7a42;color:#fff;text-decoration:none;border-radius:12px;font-weight:700;font-size:17px}
+small{color:#666;display:block;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Сколько клиентов вы теряете, потому что довольные молчат?</h1>
+<p>Для опытных, уверенных в себе предпринимателей.</p>
+<p>У вас есть довольные клиенты, которые могут рекомендовать вас своим знакомым — просто так, бесплатно и редко.</p>
+<p>А теперь посчитайте честно. Сколько таких клиентов у вас за год? Если бы каждый десятый из них привёл к вам одного нового клиента, сколько продаж это было бы? Умножьте на ваш средний чек.</p>
+<p>Эта сумма — ваши потери. Деньги, которые не приходят каждый год просто потому, что довольные клиенты молчат.</p>
+<p class="accent">Сделайте бесплатный расчёт за минуту.</p>
+<p>Ответьте на несколько простых вопросов, и вы увидите свою цифру: сколько клиентов и сколько денег вы теряете за год.</p>
+<p>Без регистрации. Без предоплат. Только ваша цифра.</p>
+
+<form id="calc">
+<label>Сколько стоит ваша услуга или продукт? Средний чек</label>
+<input type="number" id="check" min="1" placeholder="Например, 500" required>
+<label>Сколько клиентов у вас в месяц?</label>
+<input type="number" id="clients" min="1" placeholder="Например, 30" required>
+<label>Сколько из них довольны?</label>
+<div class="choices" id="happy">
+<button type="button" data-v="0.5">Примерно половина</button>
+<button type="button" data-v="0.8">Большинство</button>
+<button type="button" data-v="0.95">Почти все</button>
+</div>
+<label>Рекомендуют ли они вас сейчас?</label>
+<div class="choices" id="rec">
+<button type="button" data-v="often">Да, часто</button>
+<button type="button" data-v="sometimes">Иногда</button>
+<button type="button" data-v="never">Почти никогда</button>
+</div>
+<label>Ваше имя</label>
+<input type="text" id="name" placeholder="Имя">
+<label>Telegram или WhatsApp</label>
+<input type="text" id="contact" placeholder="@username или номер">
+<button class="submit" type="submit">Рассчитать мои потери</button>
+</form>
+
+<div id="result">
+<p>По вашим ответам, за год вы теряете примерно</p>
+<div class="sum" id="sum"></div>
+<p id="detail"></p>
+<p>А дальше решайте сами: оставить всё как есть или включить довольных клиентов в вашу систему сарафанного радио, чтобы они рекомендовали вас осознанно, чаще и получали за это вознаграждение, которое вы будете им выплачивать только за реальных клиентов, которые заплатили вам.</p>
+<a href="https://sethubble.com/ru/p_nxa">Активация сарафанного радио</a><br>
+<a href="https://t.me/boris_gebor" style="background:#fff;color:#0a7a42;border:2px solid #0a7a42">Написать в Telegram</a>
+<small>Расчёт примерный, по вашим ответам. Без предоплат. Без рекламных бюджетов. Только за результат.</small>
+</div>
+</div>
+<script>
+let happy=0.8, rec='sometimes';
+document.querySelectorAll('#happy button').forEach(b=>b.onclick=()=>{happy=parseFloat(b.dataset.v);document.querySelectorAll('#happy button').forEach(x=>x.classList.remove('active'));b.classList.add('active')});
+document.querySelectorAll('#rec button').forEach(b=>b.onclick=()=>{rec=b.dataset.v;document.querySelectorAll('#rec button').forEach(x=>x.classList.remove('active'));b.classList.add('active')});
+document.getElementById('calc').onsubmit=e=>{
+ e.preventDefault();
+ const check=parseFloat(document.getElementById('check').value)||0;
+ const clients=parseFloat(document.getElementById('clients').value)||0;
+ const happyYear=clients*12*happy;
+ const potential=Math.round(happyYear*0.1);
+ const already=rec==='often'?0.7:rec==='sometimes'?0.3:0.05;
+ const lost=Math.round(potential*(1-already));
+ const sum=lost*check;
+ const fmt=n=>n.toLocaleString('ru-RU');
+ document.getElementById('sum').textContent=fmt(sum);
+ document.getElementById('detail').textContent='Это примерно '+fmt(lost)+' клиентов в год, которых ваши довольные клиенты могли бы привести, но не приводят.';
+ document.getElementById('result').style.display='block';
+ document.getElementById('result').scrollIntoView({behavior:'smooth'});
+};
+</script>
+</body>
+</html>
