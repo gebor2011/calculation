@@ -93,6 +93,8 @@ document.getElementById('calc').onsubmit=e=>{
  document.getElementById('sum').textContent=fmt(sum);
  document.getElementById('detail').textContent='Это примерно '+fmt(lost)+' клиентов в год, которых ваши довольные клиенты могли бы привести, но не приводят.';
  document.getElementById('result').style.display='block';
+ const WEBHOOK='https://script.google.com/macros/s/AKfycbzspzfBrEsMKzfg86yVktBbVX7lJ-H9aYCJqkN7Nrc3GD91W1Hb7omldBHTDoBnoFk/exec';
+ if(WEBHOOK.indexOf('http')===0){fetch(WEBHOOK,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({name:document.getElementById('name').value,contact:document.getElementById('contact').value,check:check,clients:clients,happy:happy,rec:rec,share:share,lostClients:lost,lostSum:sum})}).catch(()=>{})}
  document.getElementById('result').scrollIntoView({behavior:'smooth'});
 };
 </script>
