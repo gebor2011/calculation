@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Сколько клиентов вы теряете, потому что довольные молчат?</title>
+<title>Сколько клиентов вы теряете, потому что ваши довольные клиенты молчат и вас не рекомендуют?</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#fff;color:#1a1a1a;line-height:1.55}
 .wrap{max-width:640px;margin:0 auto;padding:32px 20px 48px}
-h1{font-size:32px;line-height:1.2;margin-bottom:20px}
+.hero{background:linear-gradient(135deg,#0a7a42,#065c31);color:#fff;border-radius:20px;padding:32px 24px;margin-bottom:28px}h1{font-size:32px;line-height:1.2;margin-bottom:16px}.hero p{color:#eafff3}
 p{margin-bottom:16px;font-size:17px}
 .accent{color:#0a7a42;font-weight:700}
-form{margin-top:28px;border-top:1px solid #e5e5e5;padding-top:24px}
+form{margin-top:28px;background:#f7fbf8;border:1px solid #d8ecdf;border-radius:20px;padding:24px;box-shadow:0 8px 30px rgba(10,122,66,.12)}
 label{display:block;font-weight:600;margin:18px 0 8px;font-size:16px}
 input[type=number],input[type=text]{width:100%;padding:14px;font-size:17px;border:1px solid #ccc;border-radius:10px}
 .choices{display:flex;gap:8px;flex-wrap:wrap}
@@ -26,8 +26,8 @@ small{color:#666;display:block;margin-top:14px}
 </head>
 <body>
 <div class="wrap">
-<h1>Сколько клиентов вы теряете, потому что довольные молчат?</h1>
-<p>Для опытных, уверенных в себе предпринимателей.</p>
+<div class="hero"><h1>Сколько клиентов вы теряете, потому что ваши довольные клиенты молчат и вас не рекомендуют?</h1>
+<p>Для опытных, уверенных в себе предпринимателей.</p></div>
 <p>У вас есть довольные клиенты, которые могут рекомендовать вас своим знакомым — просто так, бесплатно и редко.</p>
 <p>А теперь посчитайте честно. Сколько таких клиентов у вас за год? Если бы каждый десятый из них привёл к вам одного нового клиента, сколько продаж это было бы? Умножьте на ваш средний чек.</p>
 <p>Эта сумма — ваши потери. Деньги, которые не приходят каждый год просто потому, что довольные клиенты молчат.</p>
@@ -89,5 +89,6 @@ document.getElementById('calc').onsubmit=e=>{
  document.getElementById('result').scrollIntoView({behavior:'smooth'});
 };
 </script>
+<script>fetch("https://api.countapi.xyz/hit/gebor2011-calculation/visits").catch(()=>{})</script>
 </body>
 </html>
